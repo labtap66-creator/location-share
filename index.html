@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشتراک موقعیت مکانی</title>
+<style>
+body {
+  font-family: Tahoma;
+  text-align: center;
+  background: #101827;
+  color: white;
+  padding: 50px 15px;
+}
+button {
+  background: #16a085;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>اشتراک‌گذاری موقعیت مکانی</h2>
+<p>برای ارسال موقعیت مکانی خود، دکمه زیر را بزنید.</p>
+
+<button onclick="getLocation()">ارسال موقعیت من</button>
+
+<p id="result"></p>
+
+<script>
+function getLocation() {
+  const result = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    result.innerText = "مرورگر شما از موقعیت‌یابی پشتیبانی نمی‌کند.";
+    return;
+  }
+
+  result.innerText = "در انتظار اجازه شما...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const map = "https://www.google.com/maps?q=" + lat + "," + lon;
+
+      result.innerHTML =
+        "موقعیت دریافت شد.<br><br>" +
+        '<a style="color:#5dade2" target="_blank" href="' +
+        map + '">مشاهده موقعیت روی نقشه</a>';
+    },
+    function() {
+      result.innerText = "دسترسی به موقعیت مکانی تأیید نشد.";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
